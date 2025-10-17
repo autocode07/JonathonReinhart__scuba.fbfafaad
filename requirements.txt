@@ -1,0 +1,4 @@
+PyYAML
+nose
+coverage
+mock; python_version < '3.3'
