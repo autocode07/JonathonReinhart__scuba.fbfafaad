@@ -20,7 +20,7 @@ class Loader(yaml.SafeLoader):
         super(Loader, self).__init__(stream)
 
     def from_yaml(self, node):
-        '''
+        """
         Implementes a !from_yaml constructor with the following syntax:
             !from_yaml filename key
 
@@ -34,40 +34,39 @@ class Loader(yaml.SafeLoader):
             !from_yaml external.yml pop
             !from_yaml external.yml foo.bar.pop
             !from_yaml "another file.yml" "foo bar.snap crackle.pop"
-        '''
-
-        # Load the content from the node, as a scalar
-        content = self.construct_scalar(node)
-
-        # Split on unquoted spaces
-        try:
-            parts = shlex.split(content)
-        except UnicodeEncodeError:
-            raise yaml.YAMLError('Non-ASCII arguments to !from_yaml are unsupported')
-
-        if len(parts) != 2:
-            raise yaml.YAMLError('Two arguments expected to !from_yaml')
-        filename, key = parts
-
-        # path is relative to the current YAML document
-        path = os.path.join(self._root, filename)
-
-        # Load the other YAML document
-        doc = self._cache.get(path)
-        if not doc:
-            with open(path, 'r') as f:
-                doc = yaml.load(f, self.__class__)
-                self._cache[path] = doc
-
-        # Retrieve the key
-        try:
-            cur = doc
-            # Use a negative look-behind to split the key on non-escaped '.' characters
-            for k in re.split(r'(?<!\\)\.', key):
-                cur = cur[k.replace('\\.', '.')]  # Be sure to replace any escaped '.' characters with *just* the '.'
-        except KeyError:
-            raise yaml.YAMLError('Key "{}" not found in {}'.format(key, filename))
-        return cur
+        """
+        # Parse the arguments using shlex to handle quoted strings properly
+        args = shlex.split(node.value)
+        if len(args) != 2:
+            raise ConfigError("!from_yaml requires exactly 2 arguments: filename and key")
+    
+        filename, key = args
+    
+        # Build the full path relative to the current YAML file's directory
+        filepath = os.path.join(self._root, filename)
+    
+        # Check cache first
+        if filepath not in self._cache:
+            try:
+                with open(filepath, 'r') as f:
+                    self._cache[filepath] = yaml.load(f, Loader)
+            except IOError as e:
+                raise ConfigError('Error opening {}: {}'.format(filename, e))
+            except yaml.YAMLError as e:
+                raise ConfigError('Error loading {}: {}'.format(filename, e))
+    
+        data = self._cache[filepath]
+    
+        # Navigate through nested keys using dot notation
+        keys = key.split('.')
+        current = data
+    
+        for k in keys:
+            if not isinstance(current, dict) or k not in current:
+                raise ConfigError('Key "{}" not found in {}'.format(key, filename))
+            current = current[k]
+    
+        return current
 
 Loader.add_constructor('!from_yaml', Loader.from_yaml)
 
