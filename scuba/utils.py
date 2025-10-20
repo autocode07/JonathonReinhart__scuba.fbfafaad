@@ -4,7 +4,8 @@ from shlex import quote as shell_quote
 
 
 def shell_quote_cmd(cmdlist):
-    return ' '.join(map(shell_quote, cmdlist))
+    """TODO: Implement this function"""
+    pass
 
 
 def format_cmdline(args, maxwidth=80):

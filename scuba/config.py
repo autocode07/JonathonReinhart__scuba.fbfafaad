@@ -250,7 +250,7 @@ class ScubaConfig(object):
                 self._hooks[name] = hook
 
     def _load_environment(self, data):
-         return _process_environment(data.get('environment'), 'environment')
+        return _process_environment(data.get('environment'), 'environment')
 
 
     @property
