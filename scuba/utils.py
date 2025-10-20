@@ -4,7 +4,8 @@ from shlex import quote as shell_quote
 
 
 def shell_quote_cmd(cmdlist):
-    return ' '.join(map(shell_quote, cmdlist))
+    """TODO: Implement this function"""
+    pass
 
 
 def format_cmdline(args, maxwidth=80):
@@ -58,13 +59,5 @@ def parse_env_var(s):
 
 
 def flatten_list(x):
-    if not isinstance(x, list):
-        raise ValueError("argument is not a list")
-    result = []
-    for i in x:
-        if isinstance(i, list):
-            for j in flatten_list(i):
-                result.append(j)
-        else:
-            result.append(i)
-    return result
+    """TODO: Implement this function"""
+    pass

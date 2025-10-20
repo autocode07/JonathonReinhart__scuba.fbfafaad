@@ -10,22 +10,17 @@ class DockerExecuteError(DockerError):
 
 class NoSuchImageError(DockerError):
     def __init__(self, image):
-        self.image = image
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         return 'No such image: {}'.format(self.image)
 
 
 def __wrap_docker_exec(func):
-    '''Wrap a function to raise DockerExecuteError on ENOENT'''
-    def call(*args, **kwargs):
-        try:
-            return func(*args, **kwargs)
-        except OSError as e:
-            if e.errno == errno.ENOENT:
-                raise DockerExecuteError('Failed to execute docker. Is it installed?')
-            raise
-    return call
+    """Wrap a function to raise DockerExecuteError on ENOENT"""
+    """TODO: Implement this function"""
+    pass
 
 Popen = __wrap_docker_exec(subprocess.Popen)
 call  = __wrap_docker_exec(subprocess.call)

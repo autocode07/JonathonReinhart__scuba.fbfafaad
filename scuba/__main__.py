@@ -93,7 +93,7 @@ def parse_scuba_args(argv):
 class ScubaError(Exception):
     pass
 
-class ScubaDive(object):
+class ScubaDive():
     def __init__(self, user_command, docker_args=None, env=None, as_root=False, verbose=False,
             image_override=None, entrypoint=None):
 
@@ -182,11 +182,10 @@ class ScubaDive(object):
         self.env_vars[name] = val
 
     def add_volume(self, hostpath, contpath, options=None):
-        '''Add a volume (bind-mount) to the docker run invocation
-        '''
-        if options is None:
-            options = []
-        self.volumes.append((hostpath, contpath, options))
+        """Add a volume (bind-mount) to the docker run invocation
+        """
+        """TODO: Implement this function"""
+        pass
 
     def add_option(self, option):
         '''Add another option to the docker run invocation

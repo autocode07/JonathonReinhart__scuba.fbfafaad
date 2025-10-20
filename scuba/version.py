@@ -32,43 +32,8 @@ def git_describe():
     return tag, commits, rev
 
 def get_version():
-
-    # Git repo
-    # If a local git repository is present, use `git describe` to provide a rich version
-    gitdir = normpath(join(PROJPATH, '.git'))
-    if exists(gitdir):
-        tag, commits, rev = git_describe()
-
-        # Ensure the base version matches the Git tag
-        if tag != BASE_VERSION:
-            raise Exception('Git revision different from base version')
-
-        # No local version if we're on a tag
-        if commits == 0 and not rev.endswith('dirty'):
-            return BASE_VERSION
-
-        return '{}+{}-{}'.format(BASE_VERSION, commits, rev)
-
-
-    # Git archive
-    # If this was produced via `git archive`, we'll use the version it provides
-    if not git_archive_rev.startswith('$'):
-        return '{}+g{}'.format(BASE_VERSION, git_archive_rev)
-
-
-    # Package resource
-    # Otherwise, we're either installed (e.g. via pip), or running from
-    # an 'sdist' source distribution, and have a local PKG_INFO file.
-    import pkg_resources
-    try:
-        return pkg_resources.get_distribution(DIST_SPEC).version
-    except pkg_resources.DistributionNotFound:
-        pass
-
-
-    # This shouldn't be able to happen
-    sys.stderr.write('WARNING: Failed to determine version!\n')
-    return BASE_VERSION
+    """TODO: Implement this function"""
+    pass
 
 
 __version__ = get_version()

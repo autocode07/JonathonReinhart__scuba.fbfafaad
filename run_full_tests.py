@@ -7,20 +7,18 @@ import shutil
 
 
 class InTempDir(object):
+
     def __init__(self, suffix='', prefix='tmp', delete=True):
-        self.delete = delete
-        self.temp_path = tempfile.mkdtemp(suffix=suffix, prefix=prefix)
+        """TODO: Implement this function"""
+        pass
 
     def __enter__(self):
-        self.orig_path = os.getcwd()
-        os.chdir(self.temp_path)
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def __exit__(self, *exc_info):
-        # Restore the working dir and cleanup the temp one
-        os.chdir(self.orig_path)
-        if self.delete:
-            shutil.rmtree(self.temp_path)
+        """TODO: Implement this function"""
+        pass
 
 def test1():
     with InTempDir(prefix='scuba-systest'):
