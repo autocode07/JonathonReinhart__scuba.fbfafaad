@@ -48,13 +48,15 @@ def parse_env_var(s):
     then the current value of the named variable is propagated into the
     container's environment
     """
-    parts = s.split('=', 1)
-    if len(parts) == 2:
-        k, v = parts
-        return (k, v)
-
-    k = parts[0]
-    return (k, os.getenv(k, ''))
+    if '=' in s:
+        # Split on first '=' only, in case the value contains '='
+        key, value = s.split('=', 1)
+        return (key, value)
+    else:
+        # No value specified, get from current environment
+        key = s
+        value = os.environ.get(key, '')
+        return (key, value)
 
 
 def flatten_list(x):
